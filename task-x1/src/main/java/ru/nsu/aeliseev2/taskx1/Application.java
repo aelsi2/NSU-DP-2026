@@ -1,15 +1,14 @@
 package ru.nsu.aeliseev2.taskx1;
 
 import javax.xml.stream.*;
-import java.io.FileInputStream;
 
 public class Application {
     private Application() {
     }
 
-    public static void main(String[] args) throws Exception {
-        //try {
-            System.setIn(new FileInputStream("people.xml"));
+    public static void main(String[] args) {
+        try {
+            //System.setIn(new FileInputStream("people.xml"));
             PeopleDatabase database = new PeopleDatabase();
             XMLInputFactory inputFactory = XMLInputFactory.newInstance();
             XMLOutputFactory outputFactory = XMLOutputFactory.newInstance();
@@ -23,10 +22,10 @@ public class Application {
                 peopleWriter.writeAll();
             }
             System.err.println(database.validate());
-        //} catch (XMLStreamException exception) {
-        //    System.err.println("Error while reading XML stream: " + exception);
-        //} catch (Exception exception) {
-        //    System.err.println("Error: " + exception);
-        //}
+        } catch (XMLStreamException exception) {
+            System.err.println("Error while reading XML stream: " + exception);
+        } catch (Exception exception) {
+            System.err.println("Error: " + exception);
+        }
     }
 }
